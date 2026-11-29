@@ -16,6 +16,19 @@ interface Data {
   items: SessionItem[];
 }
 
+let logoP: Promise<HTMLImageElement | null> | null = null;
+/** The app's face logo (used as page watermark + header badge). */
+function loadLogo() {
+  logoP ??= new Promise((res) => {
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = () => res(null);
+    i.src = '/gym-face.png';
+  });
+  return logoP;
+}
+let LOGO: HTMLImageElement | null = null;
+
 function newPage() {
   const c = document.createElement('canvas');
   c.width = W;
@@ -23,6 +36,13 @@ function newPage() {
   const g = c.getContext('2d')!;
   g.fillStyle = '#0a0b0d';
   g.fillRect(0, 0, W, H);
+  if (LOGO) {
+    // Big faded watermark in the middle of every page.
+    const sz = 980;
+    g.globalAlpha = 0.13;
+    g.drawImage(LOGO, (W - sz) / 2, (H - sz) / 2 + 120, sz, sz);
+    g.globalAlpha = 1;
+  }
   g.direction = 'rtl';
   g.textBaseline = 'alphabetic';
   return { c, g };
@@ -47,15 +67,17 @@ const done = (it: SessionItem) => it.sets.filter((s) => s.done || (s.weight != n
 /** Draws all pages; returns JPEG data for each. */
 async function drawPages({ session, items }: Data, memberName: string): Promise<Uint8Array[]> {
   await document.fonts.ready;
+  LOGO = await loadLogo();
   const pages: HTMLCanvasElement[] = [];
   let { c, g } = newPage();
   let y = 0;
 
   // Header
   rr(g, 0, 0, W, 300, 0, '#121418');
+  if (LOGO) g.drawImage(LOGO, M, 60, 170, 170);
   g.save();
   g.direction = 'ltr';
-  text(g, 'GYM·LOG', M, 120, 64, '#fff', 900, 'left');
+  text(g, 'GYM·LOG', M + (LOGO ? 195 : 0), 165, 52, '#fff', 900, 'left');
   g.restore();
   text(g, session.planName || `אימון ${session.planKey}`, W - M, 120, 64, LIME, 900);
   text(g, `${memberName} · ${fmtDate(session.startedAt)} · ${fmtTime(session.startedAt)}`, W - M, 190, 34, 'rgba(255,255,255,0.65)', 500);
