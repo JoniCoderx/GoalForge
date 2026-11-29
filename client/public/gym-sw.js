@@ -1,9 +1,9 @@
-/* GYM·LOG service worker — lock-screen notifications only (no offline caching). */
+/* Farash Gym service worker — lock-screen notifications only (no offline caching). */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener('push', (event) => {
-  let data = { title: 'GYM·LOG', body: '', tag: 'gym', url: '/gym' };
+  let data = { title: 'Farash Gym', body: '', tag: 'gym', url: '/gym' };
   try {
     data = { ...data, ...event.data.json() };
   } catch (e) {

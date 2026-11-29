@@ -46,11 +46,11 @@ function useGymHead() {
     add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
     add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
     add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
-    add('meta', { name: 'apple-mobile-web-app-title', content: 'Gym' });
+    add('meta', { name: 'apple-mobile-web-app-title', content: 'Farash Gym' });
     add('meta', { name: 'theme-color', content: '#0a0b0d' });
     const prevTitle = document.title;
     const prevBg = document.body.style.backgroundColor;
-    document.title = 'GYM·LOG';
+    document.title = 'Farash Gym';
     document.body.style.backgroundColor = '#0a0b0d';
     return () => {
       added.forEach((el) => el.remove());
@@ -133,8 +133,9 @@ export default function Gym() {
       {/* Top bar */}
       <header className="sticky top-0 z-20 bg-[#0a0b0d]/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-lg items-center justify-between px-4 py-2.5">
-          <span className="text-[17px] font-black tracking-tight" dir="ltr">
-            GYM<span className="text-[#d4ff3a]">·</span>LOG
+          <span className="flex items-center gap-2 text-[17px] font-black tracking-tight" dir="ltr">
+            <img src="/gym-face.png" alt="" className="h-8 w-8 rounded-full" />
+            <span>Farash <span className="text-[#d4ff3a]">Gym</span></span>
           </span>
           <div className="flex items-center gap-2">
             <Avatar member={me} size={32} />

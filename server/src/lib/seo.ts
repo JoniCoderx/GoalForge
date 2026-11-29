@@ -50,17 +50,16 @@ function headFor(m: Meta): string {
 /** Instant first paint for the gym app (and its iPhone home-screen launch). */
 const GYM_SPLASH =
   '<div style="min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0a0b0d;color:#fff;font-family:-apple-system,system-ui,sans-serif">' +
-  '<div style="width:72px;height:72px;border-radius:22px;background:#d4ff3a;display:flex;align-items:center;justify-content:center;outline:10px solid rgba(212,255,58,.08);outline-offset:6px">' +
-  '<svg width="44" height="44" viewBox="20 20 60 60" aria-hidden="true"><g fill="#0a0b0d"><rect x="28" y="47" width="44" height="6" rx="2"/><rect x="30" y="35" width="6" height="30" rx="2.5"/><rect x="64" y="35" width="6" height="30" rx="2.5"/><rect x="22.5" y="40" width="5.5" height="20" rx="2.5"/><rect x="72" y="40" width="5.5" height="20" rx="2.5"/></g></svg></div>' +
-  '<span dir="ltr" style="font-size:22px;font-weight:900;letter-spacing:-0.5px">GYM<span style="color:#d4ff3a">·</span>LOG</span></div>';
+  '<img src="/gym-face.png" alt="" width="104" height="104" style="border-radius:50%;display:block" />' +
+  '<span dir="ltr" style="font-size:22px;font-weight:900;letter-spacing:-0.5px">Farash <span style="color:#d4ff3a">Gym</span></span></div>';
 
 const GYM: Meta = {
-  title: 'GYM·LOG — מעקב אימונים לחבר׳ה',
+  title: 'Farash Gym — מעקב אימונים לחבר׳ה',
   description: 'תוכניות A/B משותפות, כל סט וכל משקל, מה עשית בפעם הקודמת וטיימר מנוחה — מותאם לאייפון.',
   path: '/gym',
   image: '/og-gym.jpg',
-  imageAlt: 'GYM·LOG — כל סט. כל משקל. ביחד.',
-  siteName: 'GYM·LOG',
+  imageAlt: 'Farash Gym — כל סט. כל משקל. ביחד.',
+  siteName: 'Farash Gym',
   index: false,
   lang: 'he',
   // Read when adding to the iPhone home screen — must be in the served HTML.
@@ -70,7 +69,7 @@ const GYM: Meta = {
     '<meta name="apple-mobile-web-app-capable" content="yes" />',
     '<meta name="mobile-web-app-capable" content="yes" />',
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />',
-    '<meta name="apple-mobile-web-app-title" content="Gym" />',
+    '<meta name="apple-mobile-web-app-title" content="Farash Gym" />',
   ].join('\n    '),
 };
 

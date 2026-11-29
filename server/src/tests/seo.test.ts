@@ -35,7 +35,7 @@ describe('renderIndex', () => {
     expect(out).toContain('og:image" content="https://goalforge.top/og-gym.jpg"');
     expect(out).toContain('content="noindex, nofollow"');
     expect(out).toContain('<link rel="manifest" href="/gym.webmanifest" />');
-    expect(out).toContain('GYM<span');
+    expect(out).toContain('Farash <span');
     expect(out).not.toContain('<div>GoalForge</div>');
     expect(out).not.toContain('<title>GoalForge AI</title>');
   });

@@ -153,7 +153,7 @@ router.all(
       create: { memberId: m, day, steps: saved },
       update: { steps: saved },
     });
-    res.type('text/plain; charset=utf-8').send(`✅ ${saved.toLocaleString('en-US')} צעדים נשמרו ב-GYM·LOG`);
+    res.type('text/plain; charset=utf-8').send(`✅ ${saved.toLocaleString('en-US')} צעדים נשמרו ב-Farash Gym`);
   })
 );
 
@@ -232,7 +232,7 @@ router.post(
 router.post(
   '/push/test',
   asyncHandler(async (_req, res) => {
-    const sent = await pushToMember(me(res), { title: 'GYM·LOG', body: 'ההתראות עובדות 💪', tag: 'test', url: '/gym' });
+    const sent = await pushToMember(me(res), { title: 'Farash Gym', body: 'ההתראות עובדות 💪', tag: 'test', url: '/gym' });
     res.json({ sent });
   })
 );

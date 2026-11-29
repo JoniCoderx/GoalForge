@@ -77,7 +77,7 @@ async function drawPages({ session, items }: Data, memberName: string): Promise<
   if (LOGO) g.drawImage(LOGO, M, 60, 170, 170);
   g.save();
   g.direction = 'ltr';
-  text(g, 'GYM·LOG', M + (LOGO ? 195 : 0), 165, 52, '#fff', 900, 'left');
+  text(g, 'Farash Gym', M + (LOGO ? 195 : 0), 165, 52, '#fff', 900, 'left');
   g.restore();
   text(g, session.planName || `אימון ${session.planKey}`, W - M, 120, 64, LIME, 900);
   text(g, `${memberName} · ${fmtDate(session.startedAt)} · ${fmtTime(session.startedAt)}`, W - M, 190, 34, 'rgba(255,255,255,0.65)', 500);
@@ -141,7 +141,7 @@ async function drawPages({ session, items }: Data, memberName: string): Promise<
   pages.forEach((p, i) => {
     const pg = p.getContext('2d')!;
     pg.direction = 'rtl';
-    text(pg, 'נוצר ב-GYM·LOG · goalforge.top/gym', W - M, H - 50, 24, 'rgba(255,255,255,0.35)', 500);
+    text(pg, 'נוצר ב-Farash Gym · goalforge.top/gym', W - M, H - 50, 24, 'rgba(255,255,255,0.35)', 500);
     if (pages.length > 1) text(pg, `${i + 1}/${pages.length}`, M, H - 50, 24, 'rgba(255,255,255,0.35)', 500, 'left');
   });
 
@@ -206,7 +206,7 @@ export async function buildWorkoutPdf(sessionId: string, memberName: string): Pr
   const data = await gym.session(sessionId);
   const jpegs = await drawPages(data, memberName);
   const d = new Date(data.session.startedAt);
-  const name = `GYM-LOG ${data.session.planKey} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}.pdf`;
+  const name = `Farash-Gym ${data.session.planKey} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}.pdf`;
   return new File([jpegsToPdf(jpegs)], name, { type: 'application/pdf' });
 }
 

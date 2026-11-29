@@ -29,9 +29,9 @@ export function GymAuth({ onSignedIn }: { onSignedIn: (m: GymMember) => void }) 
       ) : (
         <>
           <div className="mt-6 text-center">
-            <div className="mx-auto grid h-20 w-20 place-items-center rounded-[26px] bg-[#d4ff3a] text-4xl shadow-[0_0_60px_-10px_rgba(212,255,58,0.7)]">🏋️</div>
+            <img src="/gym-face.png" alt="Farash Gym" className="mx-auto h-28 w-28 rounded-full shadow-[0_0_60px_-10px_rgba(212,255,58,0.7)]" />
             <h1 className="mt-6 text-4xl font-black tracking-tight" dir="ltr">
-              GYM<span className="text-[#d4ff3a]">·</span>LOG
+              Farash <span className="text-[#d4ff3a]">Gym</span>
             </h1>
             <p className="mt-2 text-white/50">מי מתאמן היום?</p>
           </div>
