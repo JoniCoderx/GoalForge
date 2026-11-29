@@ -27,7 +27,19 @@ function loadLogo() {
   });
   return logoP;
 }
+let personP: Promise<HTMLImageElement | null> | null = null;
+/** Background-free cut-out of the person, shown clearly on every page. */
+function loadPerson() {
+  personP ??= new Promise((res) => {
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = () => res(null);
+    i.src = '/gym-person.png';
+  });
+  return personP;
+}
 let LOGO: HTMLImageElement | null = null;
+let PERSON: HTMLImageElement | null = null;
 
 function newPage() {
   const c = document.createElement('canvas');
@@ -36,11 +48,12 @@ function newPage() {
   const g = c.getContext('2d')!;
   g.fillStyle = '#0a0b0d';
   g.fillRect(0, 0, W, H);
-  if (LOGO) {
-    // Big faded watermark in the middle of every page.
-    const sz = 980;
-    g.globalAlpha = 0.13;
-    g.drawImage(LOGO, (W - sz) / 2, (H - sz) / 2 + 120, sz, sz);
+  if (PERSON) {
+    // The person, clearly visible, anchored bottom-left of every page.
+    const w = 760;
+    const h = (w * PERSON.naturalHeight) / PERSON.naturalWidth;
+    g.globalAlpha = 0.35;
+    g.drawImage(PERSON, -40, H - h + 40, w, h);
     g.globalAlpha = 1;
   }
   g.direction = 'rtl';
@@ -67,7 +80,7 @@ const done = (it: SessionItem) => it.sets.filter((s) => s.done || (s.weight != n
 /** Draws all pages; returns JPEG data for each. */
 async function drawPages({ session, items }: Data, memberName: string): Promise<Uint8Array[]> {
   await document.fonts.ready;
-  LOGO = await loadLogo();
+  [LOGO, PERSON] = await Promise.all([loadLogo(), loadPerson()]);
   const pages: HTMLCanvasElement[] = [];
   let { c, g } = newPage();
   let y = 0;

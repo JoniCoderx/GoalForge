@@ -29,7 +29,7 @@ export function GymAuth({ onSignedIn }: { onSignedIn: (m: GymMember) => void }) 
       ) : (
         <>
           <div className="mt-6 text-center">
-            <img src="/gym-face.png" alt="Farash Gym" className="mx-auto h-28 w-28 rounded-full shadow-[0_0_60px_-10px_rgba(212,255,58,0.7)]" />
+            <img src="/gym-face.png" alt="Farash Gym" className="mx-auto h-36 w-36" />
             <h1 className="mt-6 text-4xl font-black tracking-tight" dir="ltr">
               Farash <span className="text-[#d4ff3a]">Gym</span>
             </h1>
