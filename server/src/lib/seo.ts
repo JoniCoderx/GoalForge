@@ -50,7 +50,7 @@ function headFor(m: Meta): string {
 /** Instant first paint for the gym app (and its iPhone home-screen launch). */
 const GYM_SPLASH =
   '<div style="min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0a0b0d;color:#fff;font-family:-apple-system,system-ui,sans-serif">' +
-  '<img src="/gym-face.png" alt="" width="104" height="104" style="display:block" />' +
+  '<img src="/gym-logo.png" alt="" width="128" height="128" style="display:block" />' +
   '<span dir="ltr" style="font-size:22px;font-weight:900;letter-spacing:-0.5px">Farash <span style="color:#d4ff3a">Gym</span></span></div>';
 
 const GYM: Meta = {

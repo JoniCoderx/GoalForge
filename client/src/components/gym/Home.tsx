@@ -36,8 +36,13 @@ export function Home({
 
   return (
     <div>
-      <p className="text-[15px] text-white/50">{new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-      <h1 className="mt-0.5 text-[34px] font-black leading-tight">היי {me.name} 👋</h1>
+      <div className="flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-[15px] text-white/50">{new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <h1 className="mt-0.5 text-[34px] font-black leading-tight">היי {me.name} 👋</h1>
+        </div>
+        <img src="/gym-logo.png" alt="Farash Gym" className="h-[104px] w-[104px] shrink-0 drop-shadow-[0_10px_30px_rgba(212,255,58,0.35)]" />
+      </div>
 
       {/* Primary action */}
       {active ? (
