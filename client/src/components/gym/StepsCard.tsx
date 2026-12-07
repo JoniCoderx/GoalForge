@@ -117,7 +117,7 @@ function SetupSheet({ open, onClose, link }: { open: boolean; onClose: () => voi
         </div>
         <ol className="space-y-4">
           <Step n={1}>פותחים את אפליקציית <B>קיצורים</B> (Shortcuts) ← <B>+</B> למעלה. קוראים לקיצור <B>{SHORTCUT}</B>.</Step>
-          <Step n={2}>מוסיפים פעולה <B>מצא דגימות בריאות</B> (Find Health Samples). סוג: <B>צעדים</B>, ומסננים <B>תאריך התחלה הוא היום</B>.</Step>
+          <Step n={2}>מוסיפים פעולה <B>מצא דגימות בריאות</B> (Find Health Samples). סוג: <B>צעדים</B>, מסננים <B>תאריך התחלה הוא היום</B>, ומוסיפים מסנן <B>מקור</B> (Source) = <B>האייפון שלך</B> — אחרת עם שעון אפל הצעדים נספרים פעמיים.</Step>
           <Step n={3}>מוסיפים <B>חשב סטטיסטיקה</B> (Calculate Statistics) ← <B>סכום</B> (Sum).</Step>
           <Step n={4}>מוסיפים <B>קבל תוכן של כתובת URL</B> (Get Contents of URL). מדביקים את הקישור, ומיד אחרי <span dir="ltr">steps=</span> בסוף מוסיפים את המשתנה <B>סטטיסטיקה</B>.</Step>
           <Step n={5}>מריצים פעם אחת ▶️ ומאשרים גישה לבריאות. אמורה להופיע הודעה <B>✅ צעדים נשמרו</B>.</Step>

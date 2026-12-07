@@ -70,7 +70,16 @@ function text(g: CanvasRenderingContext2D, s: string, x: number, y: number, size
 
 function rr(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string) {
   g.beginPath();
-  g.roundRect(x, y, w, h, r);
+  if (g.roundRect) g.roundRect(x, y, w, h, r);
+  else {
+    // iOS 15 has no roundRect.
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
   g.fillStyle = fill;
   g.fill();
 }

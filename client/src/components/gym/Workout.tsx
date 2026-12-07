@@ -537,7 +537,7 @@ function ExerciseCard({
     const r = rows[i];
     if (!r.done) {
       // Empty fields + a previous set → take last time's numbers.
-      const p = prev?.sets[i];
+      const p = shown?.sets[i];
       setRow(i, {
         done: true,
         w: r.w || (p?.weight != null ? fmtKg(p.weight) : ''),
@@ -656,6 +656,10 @@ function ExerciseCard({
                 </button>
               ) : hist.isLoading ? (
                 <span className="px-2 py-2 text-[13px] text-white/40">טוען…</span>
+              ) : hist.isError ? (
+                <button type="button" onClick={() => void hist.refetch()} className="min-h-[36px] shrink-0 rounded-full bg-white/[0.07] px-3 text-[13px] font-semibold text-white/70">
+                  לא נטען — לנסות שוב
+                </button>
               ) : (
                 <>
                 {monthAgo > 0 && (
@@ -695,7 +699,7 @@ function ExerciseCard({
         </div>
         <div className="space-y-2">
           {rows.map((r, i) => {
-            const p = prev?.sets[i];
+            const p = shown?.sets[i];
             return (
               <div key={i} className="grid grid-cols-[34px_1fr_1fr_56px] items-center gap-2">
                 <span className={cn('grid h-[34px] w-[34px] place-items-center rounded-full text-[15px] font-bold', r.done ? 'bg-[#d4ff3a] text-black' : 'bg-white/[0.07] text-white/60')}>

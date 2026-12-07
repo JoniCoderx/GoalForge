@@ -337,11 +337,33 @@ router.post(
     ]);
     if (!from || !into) throw notFound('Member not found');
     const moved = await prisma.$transaction(async (tx) => {
-      // Only one open workout per member: close the merged one's if both are open.
+      // Only one open workout per member: if both are open, close the merged
+      // one properly (drop blank rows; delete it if nothing real was logged).
       const intoOpen = await tx.gymSession.findFirst({ where: { memberId: intoId, endedAt: null } });
-      if (intoOpen) await tx.gymSession.updateMany({ where: { memberId: fromId, endedAt: null }, data: { endedAt: new Date() } });
+      if (intoOpen) {
+        const open = await tx.gymSession.findMany({ where: { memberId: fromId, endedAt: null }, include: { sets: true } });
+        for (const o of open) {
+          const real = o.sets.filter((x) => x.done || (x.weight != null && x.reps != null));
+          if (real.length === 0) {
+            await tx.gymSession.delete({ where: { id: o.id } });
+            continue;
+          }
+          await tx.gymSetLog.deleteMany({ where: { sessionId: o.id, done: false, OR: [{ weight: null }, { reps: null }] } });
+          const last = Math.max(...real.map((x) => x.updatedAt.getTime()));
+          await tx.gymSession.update({ where: { id: o.id }, data: { endedAt: new Date(Math.max(last, o.startedAt.getTime() + 60_000)) } });
+        }
+      }
       const s = await tx.gymSession.updateMany({ where: { memberId: fromId }, data: { memberId: intoId } });
       await tx.gymWorkout.updateMany({ where: { memberId: fromId }, data: { memberId: intoId } });
+      // Keep push subscriptions (the phone stays subscribed) and steps (max per day).
+      await tx.gymPushSub.updateMany({ where: { memberId: fromId }, data: { memberId: intoId } });
+      const steps = await tx.gymSteps.findMany({ where: { memberId: fromId } });
+      for (const st of steps) {
+        const cur = await tx.gymSteps.findUnique({ where: { memberId_day: { memberId: intoId, day: st.day } } });
+        if (cur) await tx.gymSteps.update({ where: { id: cur.id }, data: { steps: Math.max(cur.steps, st.steps) } });
+        else await tx.gymSteps.create({ data: { memberId: intoId, day: st.day, steps: st.steps } });
+      }
+      await tx.gymSteps.deleteMany({ where: { memberId: fromId } });
       await tx.gymMember.delete({ where: { id: fromId } });
       return s.count;
     });

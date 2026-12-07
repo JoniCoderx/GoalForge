@@ -145,9 +145,8 @@ router.all(
     const day = typeof q.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(q.date) ? q.date : israelDay();
     const member = await prisma.gymMember.findUnique({ where: { id: m }, select: { id: true } });
     if (!member) throw unauthorized('קישור לא תקין');
-    const cur = await prisma.gymSteps.findUnique({ where: { memberId_day: { memberId: m, day } } });
-    // Daily totals only grow; never let a partial sync lower them.
-    const saved = Math.max(steps, cur?.steps ?? 0);
+    // The newest sync is the day's total (lets a wrong value be corrected).
+    const saved = steps;
     await prisma.gymSteps.upsert({
       where: { memberId_day: { memberId: m, day } },
       create: { memberId: m, day, steps: saved },
@@ -745,7 +744,10 @@ router.get(
   '/steps',
   asyncHandler(async (req, res) => {
     const id = me(res);
-    const days = Array.from({ length: 7 }, (_, i) => israelDay(new Date(Date.now() - (6 - i) * 86_400_000)));
+    // Calendar days (noon UTC steps), so DST nights never repeat/skip a day.
+    const t = israelDay();
+    const base = Date.UTC(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10), 12);
+    const days = Array.from({ length: 7 }, (_, i) => new Date(base - (6 - i) * 86_400_000).toISOString().slice(0, 10));
     const today = days[6];
     const [mine, todayAll, members] = await Promise.all([
       prisma.gymSteps.findMany({ where: { memberId: id, day: { in: days } } }),
